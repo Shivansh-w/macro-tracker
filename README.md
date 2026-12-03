@@ -1,56 +1,64 @@
-# Welcome to your Expo app 👋
+# MacroZone
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A mobile macro and calorie tracking app built with **React Native**, **Expo**, and **Expo Router**.
 
-## Get started
+## Features
 
-1. Install dependencies
+- **Macro Dashboard**: View daily totals for calories, protein, carbs, and fat alongside recent meals.
+- **Log Meals**: Add meals with calories, protein, carbs, and fat, with haptic feedback.
+- **Manage History**: Browse all logged meals, delete individual entries, or clear all meals at once.
+- **Copy & Share**: Copy your macro summary to the clipboard or share it using the native share sheet.
+- **Meal Reminders**: Toggle daily reminder notifications.
+- **Offline Persistence**: Meals are stored locally on-device using AsyncStorage.
+
+## Tech Stack
+
+- [Expo](https://expo.dev/) & [React Native](https://reactnative.dev/)
+- [Expo Router](https://docs.expo.dev/router/introduction/) (file-based tab navigation)
+- [TypeScript](https://www.typescriptlang.org/)
+- `@react-native-async-storage/async-storage`
+- `expo-notifications`, `expo-clipboard`, `expo-haptics`
+
+## Getting Started
+
+1. **Install dependencies**
 
    ```bash
    npm install
    ```
 
-2. Start the app
+2. **Start the development server**
 
    ```bash
    npx expo start
    ```
 
-In the output, you'll find options to open the app in a
+   From the Expo CLI output, you can open the app in:
+   - **Expo Go** (scan the QR code)
+   - **Android emulator** (`npm run android`)
+   - **iOS simulator** (`npm run ios`)
+   - **Web** (`npm run web`)
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+## Project Structure
 
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
-
-```bash
-npm run reset-project
+```text
+src/
+├── app/
+│   ├── _layout.tsx        # Root stack navigator
+│   └── (tabs)/
+│       ├── _layout.tsx    # Bottom tab navigator
+│       ├── index.tsx      # Home dashboard
+│       ├── add-meal.tsx   # Add meal form
+│       └── meals.tsx      # All meals list
+├── components/            # Reusable UI components
+├── storage/               # AsyncStorage helpers for meals
+├── styles/                # Shared theme colors and styles
+└── utils/                 # Notification helpers
 ```
 
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
+## Scripts
 
-### Other setup steps
-
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
-
-## Learn more
-
-To learn more about developing your project with Expo, look at the following resources:
-
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+- `npm start` — Start the Expo dev server
+- `npm run android` — Run on Android
+- `npm run ios` — Run on iOS
+- `npm run web` — Run on Web
